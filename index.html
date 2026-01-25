@@ -2,51 +2,398 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Hello GitHub Pages</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tian Le | Personal Site</title>
     <style>
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-        text-align: center;
-        margin-top: 80px;
+      :root {
+        --text-main: #1a1a1a;
+        --text-muted: #666666;
+        --bg: #ffffff;
+        --accent: #3b82f6;
+        --accent-light: #f0f7ff;
+        --line-grey: #d1d5db;
+        --line: #f3f4f6;
       }
-      button {
-        padding: 6px 12px;
-        margin-top: 20px;
-        cursor: pointer;
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        line-height: 1.6;
+        color: var(--text-main);
+        background-color: var(--bg);
+        word-wrap: break-word;
+        font-size: 14px;
+        text-align: left;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 72px 40px 80px;
+      }
+
+      /* Language Toggle removed: English-only */
+
+      /* Header Style */
+      header {
+        margin-bottom: 32px;
+        text-align: center;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        flex-direction: column;
+      }
+
+      .header-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .header-icons a,
+      .header-icons span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #f5f7ff;
+        border: 1px solid #e6ebf7;
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+
+      .header-icons a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e6ebf7;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        display: block;
+        margin: 8px auto 12px;
+      }
+      header {
+        margin-bottom: 32px;
+      }
+
+      h1 {
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+        letter-spacing: -0.5px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin: 0 auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        max-width: 520px;
+        width: 100%;
+      }
+
+      .subtitle a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .subtitle a:hover {
+        border-bottom: 1px solid var(--accent);
+      }
+
+      .contact-links {
+        font-size: 13px;
+        color: var(--text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+      }
+
+      .contact-links a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: all 0.2s;
+      }
+
+      .contact-links a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .separator {
+        color: #cccccc;
+      }
+
+      /* Section Style */
+      section {
+        margin-bottom: 28px;
+        padding: 0;
+        width: 100%;
+      }
+
+      .about-box {
+        border-left: 4px solid var(--line-grey);
+        padding: 12px 16px;
+        background: #fafafa;
+        text-align: left;
+        display: flex;
+        align-items: center;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 14px 0;
+        color: var(--text-main);
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+        display: inline-block;
+      }
+
+      p {
+        margin: 0 0 10px 0;
+      }
+
+      /* List Style */
+      .entry {
+        margin-bottom: 16px;
+      }
+
+      .entry-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+
+      .entry-title {
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--text-main);
+      }
+
+      .entry-time {
+        font-size: 13px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .entry-subtitle {
+        font-style: normal;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+        font-size: 13px;
+      }
+
+      .entry-content {
+        font-size: 13px;
+      }
+
+      /* Skills Style */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .skills-col {
+        font-size: 13px;
+      }
+
+      .skills-label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 6px;
+        color: var(--accent);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .skills-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 40px 20px;
+        }
+        
+        .entry-header {
+          flex-direction: column;
+        }
+        
+        .entry-time {
+          margin-left: 0;
+          margin-top: 2px;
+        }
+
+        .skills-label {
+          display: block;
+          width: 100%;
+          margin-bottom: 5px;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      footer {
+        margin-top: 80px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--text-muted);
+        text-align: center;
       }
     </style>
   </head>
 
   <body>
-    <h1 id="title">It works 🎉</h1>
-    <p id="subtitle">Welcome to my GitHub Pages site.</p>
+    <div class="container">
+      <header>
+        <div class="header-top">
+          <h1>Tian Le</h1>
+        </div>
+        <img class="avatar" src="img/pic.jpg" alt="Tian Le profile photo">
+        <div class="subtitle">
+          <span>Robotics Enthusiast</span>
+          <a href="https://www.google.com/maps/search/Shanghai,+China" target="_blank" rel="noreferrer">
+            📍 Shanghai
+          </a>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:dc.letian03@gmail.com">dc.letian03@gmail.com</a>
+          <span class="separator">|</span>
+          <a href="https://www.google.com/maps/search/Shanghai,+China" target="_blank" rel="noreferrer">
+            Shanghai, China
+          </a>
+          <span class="separator">|</span>
+          <a href="https://github.com/Sekream" target="_blank" rel="noreferrer">GitHub</a>
+          <span class="separator">|</span>
+          <a href="tencent://message/?uin=1659158095&Site=qq&Menu=yes" target="_blank" rel="noreferrer">QQ: 1659158095</a>
+        </div>
+      </header>
 
-    <button onclick="toggleLanguage()">中文 / English</button>
+      <section id="about">
+        <h2>About Me</h2>
+        <div class="about-box">
+          <p>
+            I am a bachelor student at Shanghai Jiao Tong University, majoring in Mechanical Engineering with a minor in Automation. My research interests focus on robot control and embodied intelligence.
+          </p>
+        </div>
+      </section>
 
-    <script>
-      let currentLang = "en";
+      <section id="education">
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-line">
+            <span class="entry-title">
+              TODO: B.S. in Artificial Intelligence
+            </span>
+            <span class="entry-time">20XX -- Present</span>
+          </div>
+          <div class="entry-subtitle">
+            TODO: University Name, City
+          </div>
+        </div>
+      </section>
 
-      const content = {
-        en: {
-          title: "It works 🎉",
-          subtitle: "Welcome to my GitHub Pages site.",
-        },
-        zh: {
-          title: "页面已成功部署 🎉",
-          subtitle: "欢迎来到我的 GitHub Pages 网站。",
-        },
-      };
+      <section id="research">
+        <h2>Research Experience</h2>
+        <div class="entry">
+          <div class="entry-line">
+            <span class="entry-title">
+              TODO: Research Assistant
+            </span>
+            <span class="entry-time">20XX -- Present</span>
+          </div>
+          <div class="entry-subtitle">
+            TODO: Lab Name, University
+          </div>
+          <div class="entry-subtitle">
+            TODO: Supervised by
+          </div>
+          <div class="entry-content">
+            <strong>
+              Project / Paper Title
+            </strong><br>
+            <em>
+              TODO: Publication status (e.g., ICRA 2025 Accepted)
+            </em><br>
+            TODO: Authors (bold yourself).
+          </div>
+        </div>
+      </section>
 
-      function toggleLanguage() {
-        currentLang = currentLang === "en" ? "zh" : "en";
-        document.getElementById("title").innerText =
-          content[currentLang].title;
-        document.getElementById("subtitle").innerText =
-          content[currentLang].subtitle;
-        document.documentElement.lang = currentLang;
-      }
-    </script>
+      <section id="awards">
+        <h2>Honors & Awards</h2>
+        <div class="entry">
+          <div class="entry-line">
+            <span class="entry-title">
+              TODO: Award Name
+            </span>
+            <span class="entry-time">20XX</span>
+          </div>
+          <div class="entry-subtitle">
+            TODO: Awarding Institution
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skills-col">
+            <span class="skills-label">Programming Languages</span>
+            <div>Python, C++, C#, etc.</div>
+          </div>
+          <div class="skills-col">
+            <span class="skills-label">Frameworks & Libraries</span>
+            <div>PyTorch, ROS, Unity, etc.</div>
+          </div>
+          <div class="skills-col">
+            <span class="skills-label">Development Tools</span>
+            <div>Git, Linux, Docker, LaTeX, etc.</div>
+          </div>
+          <div class="skills-col">
+            <span class="skills-label">Hardware Development</span>
+            <div>Embedded systems, PCB design, etc.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        &copy; 2026 Tian Le. All rights reserved.
+      </footer>
+    </div>
+
+    <!-- Language toggle removed: English-only -->
   </body>
 </html>
-
