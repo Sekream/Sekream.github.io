@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tian Le | Projects</title>
+    <style>
+      :root {
+        --text-main: #f9fafb;
+        --text-muted: #d1d5db;
+        --bg: #111827;
+        --accent: #60a5fa;
+        --accent-light: #1e3a5f;
+        --line-grey: #4b5563;
+        --line: #1f2937;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        line-height: 1.6;
+        color: var(--text-main);
+        background-color: var(--bg);
+        word-wrap: break-word;
+        font-size: 14px;
+        text-align: left;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 48px 32px 56px;
+      }
+
+      header {
+        margin-bottom: 24px;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+        letter-spacing: -0.5px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin: 0 auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        max-width: 520px;
+        width: 100%;
+      }
+
+      .subtitle a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .subtitle a:hover {
+        border-bottom: 1px solid var(--accent);
+      }
+
+      .back-link {
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      .back-link a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .back-link a:hover {
+        border-bottom: 1px solid var(--accent);
+      }
+
+      section {
+        margin-bottom: 20px;
+        padding: 0;
+        width: 100%;
+      }
+
+      .projects-grid {
+        display: block;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 10px 0;
+        color: var(--text-main);
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--line);
+        display: inline-block;
+      }
+
+      h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 2px 0 4px 0;
+      }
+
+      .entry {
+        margin-bottom: 16px;
+      }
+
+      .entry-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+
+      .entry-title {
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--text-main);
+      }
+
+      .entry-time {
+        font-size: 13px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .entry-subtitle {
+        font-style: normal;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+        font-size: 13px;
+      }
+
+      .entry-content {
+        font-size: 13px;
+      }
+
+      .project-card {
+        border: 1px solid var(--line-grey);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        background: #1f2937;
+      }
+
+      .project-tag {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 0 0 2px 0;
+      }
+
+      .project-links {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .project-link {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        text-decoration: none;
+        background: var(--accent-light);
+      }
+
+      .project-link:hover {
+        background: #1e3a5f;
+      }
+
+      .project-link.disabled {
+        border-color: var(--line-grey);
+        color: var(--text-muted);
+        background: #374151;
+        cursor: default;
+        pointer-events: none;
+      }
+
+      .project-media {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        margin-top: 6px;
+        width: 100%;
+      }
+
+      .project-media img {
+        flex: 1;
+        min-width: 0;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--line-grey);
+      }
+
+      .project-media--contain {
+        flex-wrap: nowrap;
+        align-items: stretch;
+      }
+      .project-media--fit {
+        flex-wrap: nowrap;
+        align-items: stretch;
+      }
+      .project-media--fit img {
+        width: auto;
+        height: 240px;
+        object-fit: cover;
+        background: #1f2937;
+        border-radius: 6px;
+        border: 1px solid var(--line-grey);
+      }
+      .project-media--contain img {
+        flex: 1;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        background: #1f2937;
+        border-radius: 6px;
+        border: 1px solid var(--line-grey);
+      }
+
+      .project-media--robotpocket {
+        gap: 0;
+        overflow: hidden;
+        border-radius: 6px;
+        border: 1px solid var(--line-grey);
+        height: 220px;
+        align-items: stretch;
+      }
+
+      .project-media--robotpocket img:first-child {
+        height: 220px;
+        flex: 0 0 50px;
+        width: 200px;
+        height: auto;
+        object-fit: contain;
+        border-radius: 6px 0 0 6px;
+        border: none;
+        border-right: none;
+      }
+
+      .project-media--robotpocket img:last-child {
+        flex: 1;
+        min-width: 0;
+        height: 220px;
+        object-fit: cover;
+        object-position: center bottom;
+        border-radius: 0 6px 6px 0;
+        border: none;
+        border-left: none;
+      }
+
+      .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+
+      .project-time {
+        font-size: 12px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+      }
+
+      .project-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .project-outcome {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-align: right;
+      }
+
+      .project-reference {
+        margin-top: 8px;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+
+      .project-reference h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin: 0 0 4px 0;
+        color: var(--text-main);
+      }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        .projects-grid {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 40px 20px;
+        }
+
+        .entry-line {
+          flex-direction: column;
+        }
+
+        .entry-time {
+          margin-left: 0;
+          margin-top: 2px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>Projects</h1>
+        <div class="subtitle">
+          <span>Selected research and engineering projects</span>
+        </div>
+        <div class="back-link">
+          <a href="index.html">&larr; Back to Home</a>
+        </div>
+      </header>
+
+      <div class="projects-grid">
+      <section id="research-projects">
+        <h2>Research Projects</h2>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>YOLO-based SCARA Robotic Arm Grasping</h3>
+            <span class="project-time">2023.02 – 2024.06</span>
+          </div>
+          <div class="project-media">
+            <img src="img/YOLO-based%20SCARA%20Robotic%20Arm%20Grasping/teaser.png" alt="YOLO-based SCARA teaser">
+            <img src="img/YOLO-based%20SCARA%20Robotic%20Arm%20Grasping/model.png" alt="YOLO-based SCARA model">
+            <img src="img/YOLO-based%20SCARA%20Robotic%20Arm%20Grasping/real.png" alt="YOLO-based SCARA real">
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.usst.edu.cn/2025/0519/c34a63221/page.htm" class="project-link" target="_blank" rel="noopener">Website</a>
+              <a href="img/YOLO-based%20SCARA%20Robotic%20Arm%20Grasping/reward.png" class="project-link" target="_blank" rel="noopener">Reward</a>
+            </div>
+            <span class="project-outcome">First Prize, Shanghai Mechanical Engineering Innovation Design Competition</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>RobotPocket: Improve Robot Policies Instantly with Your Phone</h3>
+            <span class="project-time">2025.03 – 2026.02</span>
+          </div>
+          <div class="project-media project-media--robotpocket">
+            <div class="robotpocket-gif">
+              <img src="img/RoboPocket/Robopocket.gif" alt="RobotPocket demo">
+            </div>
+            <img src="img/RoboPocket/teaser.png" alt="RobotPocket teaser">
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="#" class="project-link disabled" title="Website">Website</a>
+              <a href="video/RoboPocket/RoboPocket_Video.mp4" class="project-link" target="_blank" rel="noopener">Video</a>
+              <a href="#" class="project-link disabled" title="2026 RSS in submission">Paper</a>
+              <a href="#" class="project-link disabled" title="Code coming soon">Code</a>
+            </div>
+            <span class="project-outcome">2026 RSS in submission</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <h3>Dexterous Manipulation Based on Flexible Board Manufacturing</h3>
+            <span class="project-time">2025.06 – </span>
+          </div>
+          <div class="project-media project-media--fit">
+            <img src="img/Dexterous%20Manipulation/image.png" alt="Dexterous manipulation project image">
+            <img src="img/Dexterous%20Manipulation/situation.png" alt="Dexterous manipulation situation">
+            <img src="img/Dexterous%20Manipulation/robot.gif" alt="Dexterous manipulation robot demo">
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="#" class="project-link disabled">Website</a>
+              <a href="#" class="project-link disabled">Video</a>
+              <a href="#" class="project-link disabled">Paper</a>
+              <a href="#" class="project-link disabled">Code</a>
+            </div>
+            <span class="project-outcome">Bachelor's Thesis, Robotics Research Institute, SJTU</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="internship-projects">
+        <h2>Internship Projects</h2>
+        <h3>Agibot</h3>
+        <div class="project-card">
+          <div class="project-header">
+            <h3>Dexterous Hand Algorithm Intern</h3>
+            <span class="project-time">2025.03 – 2025.08</span>
+          </div>
+          <div class="project-media project-media--contain">
+            <img src="img/RL/ball_rotating.gif" alt="RL ball rotating demo">
+            <img src="img/Retargeting/retargeting.gif" alt="Retargeting demo">
+            <img src="img/Mora/mora.gif" alt="Mora demo">
+          </div>
+          <div class="project-footer">
+          </div>
+          <div class="project-reference">
+            <h4>Reference Projects</h4>
+            <div class="project-links">
+              <a href="https://zhaohengyin.github.io/geort/" class="project-link" target="_blank" rel="noopener">GeoRT (Geometric Retargeting)</a>
+              <a href="https://github.com/srl-ethz/faive_gym_oss" class="project-link" target="_blank" rel="noopener">faive_gym_oss</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <footer>
+        &copy; 2026 Tian Le. All rights reserved.
+      </footer>
+    </div>
+  </body>
+</html>
